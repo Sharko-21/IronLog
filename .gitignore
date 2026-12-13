@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+.vs/
+.work/
+artifacts/
+Личные данные/
+*.user
+*.db
+*.db-wal
+*.db-shm
+*.ironlog.zip
+*.sqlite*
+ironlog.profile
+github-backup.json
+workout_history.json
+*.json.gz

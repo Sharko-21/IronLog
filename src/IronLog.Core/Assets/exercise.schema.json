@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "en": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "muscle": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "secondary": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "equipment": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "basis": {
+      "enum": [
+        "unknown",
+        "per_implement",
+        "single_implement",
+        "external_total",
+        "bodyweight"
+      ]
+    },
+    "implements": {
+      "enum": [
+        1,
+        2,
+        null
+      ]
+    },
+    "rep_basis": {
+      "enum": [
+        "unknown",
+        "together",
+        "per_side",
+        "total"
+      ]
+    },
+    "technique": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "mistakes": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "alternatives": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "archived": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 4000
+      },
+      "minItems": 0,
+      "maxItems": 500
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "basis",
+    "rep_basis"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

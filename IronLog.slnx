@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/IronLog.Core/IronLog.Core.csproj" />
+  <Project Path="src/IronLog.Desktop/IronLog.Desktop.csproj" />
+  <Project Path="tests/IronLog.Checks/IronLog.Checks.csproj" />
+</Solution>

@@ -1,0 +1,211 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "created_by": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "source_snapshot_id": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "maxLength": 150
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 4000
+      },
+      "minItems": 0,
+      "maxItems": 50
+    },
+    "workouts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "workout_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "goal": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exercise_id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+                },
+                "sets": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "reps_min": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "reps_max": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "weight_kg": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 2000
+                },
+                "weight_basis": {
+                  "enum": [
+                    "unknown",
+                    "per_implement",
+                    "single_implement",
+                    "external_total",
+                    "bodyweight"
+                  ]
+                },
+                "implements": {
+                  "enum": [
+                    null,
+                    1,
+                    2
+                  ]
+                },
+                "rep_basis": {
+                  "enum": [
+                    "unknown",
+                    "together",
+                    "per_side",
+                    "total"
+                  ]
+                },
+                "target_rir": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "rest_seconds": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3600
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 4000
+                },
+                "warmup_sets": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "superset": {
+                  "type": "string",
+                  "maxLength": 4000
+                },
+                "alternatives": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+                  },
+                  "minItems": 0,
+                  "maxItems": 20
+                }
+              },
+              "required": [
+                "exercise_id",
+                "sets",
+                "reps_min",
+                "reps_max"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "workout_id",
+          "date",
+          "title",
+          "exercises"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 730
+    }
+  },
+  "required": [
+    "schema_version",
+    "plan_id",
+    "revision",
+    "title",
+    "period",
+    "workouts"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

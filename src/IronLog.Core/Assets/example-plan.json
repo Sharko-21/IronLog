@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "plan_id": "sample_one_day",
+  "revision": 1,
+  "title": "Пример однодневного плана",
+  "created_by": "IronLog",
+  "period": {
+    "start": "2026-12-02",
+    "end": "2026-12-02"
+  },
+  "workouts": [
+    {
+      "workout_id": "sample_day_01",
+      "date": "2026-12-02",
+      "title": "Пример тренировки",
+      "exercises": [
+        {
+          "exercise_id": "dumbbell_flat_bench_press",
+          "sets": 2,
+          "reps_min": 8,
+          "reps_max": 12,
+          "weight_basis": "per_implement",
+          "implements": 2,
+          "rep_basis": "together",
+          "rest_seconds": 120
+        },
+        {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 2,
+          "reps_min": 8,
+          "reps_max": 12,
+          "weight_basis": "single_implement",
+          "implements": 1,
+          "rep_basis": "together",
+          "rest_seconds": 90
+        }
+      ]
+    }
+  ]
+}

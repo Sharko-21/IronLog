@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/IronLog.Core/IronLog.Core.csproj" /></ItemGroup>
+  <ItemGroup><PackageReference Include="ClosedXML" Version="0.105.1" /></ItemGroup>
+</Project>
